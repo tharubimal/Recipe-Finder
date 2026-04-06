@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipe Finder App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <div class="page-glow" aria-hidden="true"></div>
+    <div class="container">
+      <header class="hero">
+        <p class="eyebrow">Your kitchen compass</p>
+        <h1><i class="fas fa-utensils"></i> Recipe Finder</h1>
+        <p>Discover bold flavors from around the world, one search at a time.</p>
+      </header>
+
+      <p class="api-link">
+        Powered by <a href="https://www.themealdb.com/api.php" target="_blank" rel="noreferrer">TheMealDB</a>
+      </p>
+
+      <form id="search-form" class="search-container" autocomplete="off">
+        <label for="search-input" class="sr-only">Search for meals or keywords</label>
+        <input type="text" id="search-input" placeholder="Try: chicken, pasta, curry..." />
+        <button id="search-btn" type="submit"><i class="fas fa-magnifying-glass"></i> Search</button>
+      </form>
+
+      <div class="quick-search" aria-label="Quick searches">
+        <button class="chip" type="button" data-query="chicken">Chicken</button>
+        <button class="chip" type="button" data-query="pasta">Pasta</button>
+        <button class="chip" type="button" data-query="salad">Salad</button>
+        <button class="chip" type="button" data-query="soup">Soup</button>
+        <button id="surprise-btn" class="chip chip-contrast" type="button">
+          <i class="fas fa-dice"></i> Surprise me
+        </button>
+      </div>
+
+      <section class="controls" aria-label="Recipe controls">
+        <div class="control-group">
+          <label for="category-filter-trigger">Category</label>
+          <div class="custom-select" id="category-filter-wrap" data-type="category">
+            <button
+              id="category-filter-trigger"
+              class="custom-select-trigger"
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+            >
+              All categories
+            </button>
+            <ul id="category-filter-list" class="custom-select-list hidden" role="listbox"></ul>
+            <input id="category-filter" type="hidden" value="all" />
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="area-filter-trigger">Cuisine</label>
+          <div class="custom-select" id="area-filter-wrap" data-type="area">
+            <button
+              id="area-filter-trigger"
+              class="custom-select-trigger"
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+            >
+              All cuisines
+            </button>
+            <ul id="area-filter-list" class="custom-select-list hidden" role="listbox"></ul>
+            <input id="area-filter" type="hidden" value="all" />
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="sort-select-trigger">Sort</label>
+          <div class="custom-select" id="sort-select-wrap" data-type="sort">
+            <button
+              id="sort-select-trigger"
+              class="custom-select-trigger"
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+            >
+              Name A-Z
+            </button>
+            <ul id="sort-select-list" class="custom-select-list hidden" role="listbox"></ul>
+            <input id="sort-select" type="hidden" value="az" />
+          </div>
+        </div>
+
+        <div class="control-group control-group-inline">
+          <label>Layout</label>
+          <div class="toggle-row">
+            <button id="view-grid" class="control-btn is-active" type="button" aria-pressed="true">
+              <i class="fas fa-grip"></i>
+            </button>
+            <button id="view-list" class="control-btn" type="button" aria-pressed="false">
+              <i class="fas fa-list"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group control-group-inline">
+          <label>Saved</label>
+          <button id="favorites-toggle" class="control-btn favorites-toggle" type="button" aria-pressed="false">
+            <i class="fas fa-heart"></i> Saved only <span id="favorites-count" class="badge">0</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="mini-filters" aria-label="Quick category filters">
+        <p class="mini-filters-title">Quick categories</p>
+        <div id="quick-category-list" class="quick-category-list"></div>
+        <button id="clear-filters" class="chip" type="button">Clear filters</button>
+      </section>
+
+      <div id="error-container" class="hidden">
+        <p></p>
+      </div>
+
+      <div id="result-heading" aria-live="polite"></div>
+
+      <div id="loading" class="loading hidden" aria-live="polite">
+        <span class="loader" aria-hidden="true"></span>
+        <p>Fetching tasty ideas...</p>
+      </div>
+
+      <div id="meals" class="meals-container"></div>
+
+      <div id="meal-details" class="hidden">
+        <button id="back-btn"><i class="fas fa-arrow-left"></i> Back to recipes</button>
+
+        <div class="meal-details-content"></div>
+      </div>
+
+      <div id="toast" class="toast hidden" aria-live="polite"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
